@@ -123,7 +123,9 @@ export default function Home() {
     s.on('activity:new', (activity: any) => setActive(prev => prev ? {...prev, activities:[activity,...prev.activities].slice(0,30)} : prev));
     s.on('document:updated', (payload: any) => {
       setActive(prev => prev && prev.id === payload.workspaceId ? { ...prev, document: { content: payload.content } } : prev);
-      if (documentRef.current !== document.activeElement) setDocument(payload.content);
+      if (documentRef.current !== window.document.activeElement) {
+  setDocument(payload.content);
+}
     });
     s.on('notification:new', (n: any) => setNotice(`Bildirim: ${n.title} — ${n.body}`));
     setSocket(s); return () => { s.disconnect(); setSocket(null); };
